@@ -10,6 +10,7 @@
   },
   "scripts": {
     "dev": "wrangler pages dev public --compatibility-date=2026-12-17",
-    "deploy": "wrangler pages deploy public --project-name=accessbridge-warmup"
+    "deploy": "wrangler pages deploy public --project-name=accessbridge-warmup",
+    "check": "node --check public/app.js && node --check functions/_lib/auth.js && node --check functions/api/lists/index.js"
   }
 }

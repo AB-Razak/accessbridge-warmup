@@ -6,7 +6,7 @@ async function owned(sql, id, userId) { return (await sql`SELECT id FROM lists W
 export async function onRequestGet({ request, env, params }) {
   const user = await currentUser(request, env); if (!user) return error("Please sign in.", 401); const sql = db(env);
   const list = await owned(sql, params.id, user.id); if (!list) return error("List not found.", 404);
-  const tasks = await sql`SELECT id, text, completed FROM tasks WHERE list_id = ${params.id} ORDER BY completed ASC, created_at ASC`;
+  const tasks = await sql`SELECT id, text, completed, due_date, position FROM tasks WHERE list_id = ${params.id} ORDER BY completed ASC, position ASC, created_at ASC`;
   return json({ tasks });
 }
 export async function onRequestPut({ request, env, params }) {
