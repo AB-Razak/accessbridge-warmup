@@ -1,0 +1,7 @@
+.neon
+.wrangler/
+node_modules/
+.env*
+.dev.vars*
+*.pem
+*.key

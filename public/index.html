@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1120" /><title>Focuslist | Make every day count</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/password.css" />
+    <script defer crossorigin="anonymous" src="https://wired-gibbon-5186.clerk.accounts.dev/npm/@clerk/ui@1/dist/ui.browser.js"></script>
+    <script defer crossorigin="anonymous" data-clerk-publishable-key="pk_test_d2lyZWQtZ2liYm9uLTUxODYuY2xlcmsuYWNjb3VudHMuZGV2JA" src="https://wired-gibbon-5186.clerk.accounts.dev/npm/@clerk/clerk-js@6/dist/clerk.browser.js"></script>
+  </head>
+  <body>
+    <div class="noise"></div>
+    <main id="auth-view" class="auth-shell">
+      <section class="brand-panel"><a class="brand" href="/"><span class="brand-mark">✓</span>Focuslist</a><div class="hero-copy"><p class="eyebrow">ACCESSBRIDGE AI · WARMUP</p><h1>Clear your mind.<br/><em>Do your best work.</em></h1><p>One calm place for the things that matter. Built for focus, not friction.</p></div><div class="mini-card"><span>Today’s principle</span><strong>Make it obvious.<br/>Make it easy.</strong></div></section>
+      <section class="auth-panel"><div class="form-wrap"><p class="eyebrow">WELCOME</p><h2 id="auth-title">Build a calmer day.</h2><p id="auth-copy" class="muted">Create a private space for every list.</p>
+        <div id="clerk-auth"></div>
+      </div></section>
+    </main>
+    <main id="app-view" class="app-shell hidden">
+      <aside class="sidebar"><a class="brand" href="/"><span class="brand-mark">✓</span>Focuslist</a><div class="profile"><div class="avatar" id="avatar">A</div><div><strong id="user-email"></strong><span>Personal workspace</span></div></div><div class="side-head"><span>MY LISTS</span><button id="new-list" aria-label="Create a new list">+</button></div><nav id="lists" class="lists"></nav><div class="side-foot"><button id="logout" class="ghost">↗ &nbsp; Sign out</button><span>AccessBridge AI · 2026</span></div></aside>
+      <section class="workspace"><header class="workspace-head"><div><p class="eyebrow" id="date-label"></p><h1 id="list-title">Select a list</h1></div><div class="head-actions"><button id="rename-list" class="icon-button" title="Rename list">✎</button><button id="delete-list" class="icon-button danger" title="Delete list">⌫</button></div></header>
+        <div id="empty-state" class="empty-state"><div class="empty-orbit"><span>+</span></div><h2>Start with one clear thing.</h2><p>Create a list, then turn your intentions into small actions.</p><button class="primary" id="empty-create">Create a list <span>→</span></button></div>
+        <div id="task-area" class="hidden"><form id="task-form" class="task-compose"><span>+</span><input id="task-input" maxlength="500" placeholder="What needs your attention?" required /><button aria-label="Add task">Add</button></form><div class="task-summary"><span id="open-count">0 open</span><span>·</span><span>Small steps add up.</span></div><div id="tasks" class="tasks"></div></div>
+      </section>
+    </main>
+    <dialog id="list-dialog"><form method="dialog" id="list-dialog-form"><button class="close" value="cancel" aria-label="Close">×</button><p class="eyebrow" id="dialog-kicker">NEW LIST</p><h2 id="dialog-title">Name your focus.</h2><label>List name<input id="list-name" maxlength="100" placeholder="e.g. Weekly priorities" required /></label><p id="dialog-error" class="form-error"></p><button class="primary" id="dialog-submit" value="default">Create list <span>→</span></button></form></dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
