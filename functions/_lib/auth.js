@@ -1,6 +1,6 @@
 import { db } from "./db.js";
 import { cookie } from "./http.js";
-import { verifyToken } from "@clerk/backend";
+import { createClerkClient, verifyToken } from "@clerk/backend";
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -41,7 +41,7 @@ export async function currentUser(request, env) {
     const claims = await verifyToken(bearer.slice(7), { secretKey: env.CLERK_SECRET_KEY, authorizedParties: [new URL(request.url).origin] });
     const sql = db(env);
     let user = (await sql`SELECT id, email FROM users WHERE clerk_id = ${claims.sub}`)[0];
-    if (!user) user = (await sql`INSERT INTO users (email, password_hash, password_salt, clerk_id) VALUES (${claims.sub}, 'clerk', 'clerk', ${claims.sub}) RETURNING id, email`)[0];
+    if (!user) { const clerkUser = await createClerkClient({ secretKey: env.CLERK_SECRET_KEY }).users.getUser(claims.sub); const email = clerkUser.primaryEmailAddress?.emailAddress || claims.sub; user = (await sql`INSERT INTO users (email, password_hash, password_salt, clerk_id) VALUES (${email}, 'clerk', 'clerk', ${claims.sub}) RETURNING id, email`)[0]; }
     return user;
   }
   const token = readCookie(request, "accessbridge_session");
